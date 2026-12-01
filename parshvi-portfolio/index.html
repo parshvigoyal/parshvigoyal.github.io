@@ -585,7 +585,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li>Buttons that predict the next step instead of free-text prompts</li>
           <li>Full guest lifecycle: confirmation, reminders, instant check-in, ID upload</li>
         </ul>
-        <p class="note">Tap a question to replay a sample conversation.</p>
+        <p class="note">Tap a question to replay a sample conversation, or <a href="https://concierge-engine.streamlit.app" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">try my standalone Concierge Engine live ↗</a></p>
       </div>
       <div class="chat" id="chat" aria-live="polite">
         <div class="who"><img src="img/qord-icon.png" alt=""><div><b>Courtyard Villa</b><span>Qord concierge · online</span></div></div>
@@ -614,7 +614,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="sec-head rv">
       <div class="eyebrow">Case study 02 · AICTE IDEA Lab · Mar – May 2026</div>
       <h2>SolarIQ reads a rooftop and prices the panels.</h2>
-      <p>Give it an aerial image and a location. It finds the roof, removes trees, shadows and structures, pulls irradiance from PVGIS, and returns energy output, cost, savings and payback. The first version used an OpenCV contour pipeline; SolarIQ Pro replaced it with zero-shot segmentation from Meta's Segment Anything (SAM).</p>
+      <p>Give it an aerial image and a location. It finds the roof, removes trees, shadows and structures, pulls irradiance from PVGIS, and returns energy output, cost, savings and payback. The first version used an OpenCV contour pipeline; SolarIQ Pro replaced it with zero-shot segmentation from Meta's Segment Anything (SAM), and v2 rebuilt the whole pipeline around point-prompted MobileSAM, a real panel layout and a 25-year cash flow. <a href="https://solariq-pro.streamlit.app" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Try it live ↗</a></p>
     </div>
     <div class="solar-grid">
       <div class="rv">
@@ -633,7 +633,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <button data-s="3" aria-pressed="false"><small>04</small>Usable area</button>
           </div>
         </div>
-        <p class="note">Real output from SolarIQ Pro on the CV Raman building: Segment Anything finds the roof, OpenCV marks the obstacles, and what is left is 275.19 m² of usable rooftop.</p>
+        <p class="note">Real output from the first SolarIQ Pro release on the CV Raman building: Segment Anything finds the roof, OpenCV marks the obstacles, and what is left is 275.19 m² of usable rooftop.</p>
       </div>
       <div class="calc rv">
         <h3>Try the payback maths</h3>
@@ -653,19 +653,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="dash rv">
       <figure class="frame">
-        <div class="bar3"><i></i><i></i><i></i><span>localhost · SolarIQ Pro</span></div>
-        <img src="img/solariq-app.jpg" alt="SolarIQ Pro Streamlit dashboard with rooftop image, three analysis masks and a 275.19 m² estimate" width="727" height="994">
+        <div class="bar3"><i></i><i></i><i></i><span>solariq-pro.streamlit.app</span></div>
+        <img src="img/solariq-app-v2.webp" alt="SolarIQ Pro v2 live dashboard: CV Raman roof selected, results cards and roof analysis panels" width="560" height="706">
       </figure>
       <div class="dash-txt">
         <div class="eyebrow">The real dashboard</div>
-        <h3>SolarIQ Pro, running.</h3>
-        <p>A Streamlit app: enter latitude, longitude, electricity cost and system cost in the sidebar, upload a rooftop image, and get the analysis below it.</p>
+        <h3>SolarIQ Pro v2, live.</h3>
+        <p>Click a roof in a satellite image. MobileSAM outlines just that roof, obstacles and edge setbacks are removed, real-size 550 Wp panels are packed row by row, and PVGIS plus a 25-year cash flow give payback, NPV, IRR and CO₂ avoided. Roof area lands within 3% of the truth on test roofs.</p>
         <div class="trio">
-          <figure><img src="img/solariq-mask0.jpg" alt="SAM rooftop mask"><figcaption>SAM rooftop mask</figcaption></figure>
-          <figure><img src="img/solariq-mask1.jpg" alt="Obstacle detection"><figcaption>Obstacle detection</figcaption></figure>
-          <figure><img src="img/solariq-mask2.jpg" alt="Final usable area"><figcaption>Final usable area</figcaption></figure>
+          <figure><img src="img/solariq-v2-outline.webp" alt="MobileSAM roof outline"><figcaption>MobileSAM roof outline</figcaption></figure>
+          <figure><img src="img/solariq-v2-obstacles.webp" alt="Obstacles and edge setback"><figcaption>Obstacles + setback</figcaption></figure>
+          <figure><img src="img/solariq-v2-layout.webp" alt="61-panel layout"><figcaption>61-panel layout</figcaption></figure>
         </div>
-        <div class="bigstat"><b>275.19 m²</b><span>usable rooftop on the CV Raman building</span></div>
+        <div class="bigstat"><b>350 m²</b><span>usable roof on the CV Raman building: 61 panels, 33.5 kWp</span></div>
+        <div class="links"><a href="https://solariq-pro.streamlit.app" target="_blank" rel="noopener">Open the live app ↗</a><a href="https://github.com/parshvigoyal/solarIQ-pro-by-parshvi" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
     </div>
 </div>
@@ -715,7 +716,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="tl" id="tl"><div class="fill" id="tlFill"></div>
       <div class="ev"><div class="when">Jun 2026 – now</div><div><h3>Founding Developer &amp; Core Team · Curling AI Solutions</h3><p>Core team member and software engineer building the company's B2B SaaS products.</p></div></div>
       <div class="ev"><div class="when">Sep – Nov 2026</div><div><h3>Qord</h3><p>Shipped the guest portal, booking model, money journey and WhatsApp automation for a live PMS. 150+ commits, 517 tests.</p></div></div>
-      <div class="ev"><div class="when">Sep 2026</div><div><h3>Concierge Engine Prototype</h3><p>An LLM guest concierge for WhatsApp that understands goals, retrieves evidence from property knowledge and verifies every answer.</p></div></div>
+      <div class="ev"><div class="when">Sep – Dec 2026</div><div><h3>Concierge Engine</h3><p>Prototyped an LLM guest concierge for WhatsApp, then rebuilt it from scratch as a standalone, live multilingual concierge: intent parsing, RAG, idempotent holds, guardrails and answer verification.</p></div></div>
       <div class="ev"><div class="when">Mar – May 2026</div><div><h3>AI Intern · AICTE IDEA Lab, Bhopal</h3><p>Built SolarIQ: rooftop segmentation with SAM and OpenCV, PVGIS energy estimates and ROI in a Streamlit dashboard.</p></div></div>
       <div class="ev"><div class="when">2025</div><div><h3>Tech Contributor · GSSoC 2025</h3><p>Selected for GirlScript Summer of Code to contribute to open-source projects.</p></div></div>
       <div class="ev"><div class="when">2025</div><div><h3>First repository</h3><p>Started building on GitHub with HTML, CSS and JavaScript, leading to a Myntra-inspired e-commerce frontend and a 3D landing page.</p></div></div>
@@ -915,8 +916,8 @@ const P=[
  {"id":"qord","t":"Qord","y":"Jun 2026 – now","c":["product","ai"],"img":"qord-site.jpg","pos":"left top","badge":"Featured","d":"Property Management System as a PWA for homestay hosts. Guest portal, booking model, money journey and an LLM concierge on WhatsApp.","tags":["Next.js","TypeScript","Supabase","LLMs","Vitest"],"list":["Stage-aware guest portal with payments, ID upload and access codes","Booking model for inquiries, holds and confirmed stays, auto-blocking OTA calendars","Money journey on one ledger, Easebuzz, UPI, cash and GST proforma PDFs","LLM concierge with tool calling and Allow / Deny / Needs-confirmation guardrails","517 test cases, including 37 regression tests pinning production bugs"],"links":[["qord.in","https://qord.in"]],"jump":"#qord"},
  {"id":"acreations","t":"Acreations Farmstays","y":"Nov 2026","c":["product","web"],"img":"acreations-main.jpg","pos":"center","badge":"Contributor","d":"Next.js website for a farmstay brand, connected to Qord. I routed every enquiry into the host's Qord Leads calendar.","tags":["Next.js","TypeScript","Tailwind"],"list":["Sent every website enquiry to Qord so it lands on the host's Leads calendar"],"links":[]},
  {"id":"heartistry","t":"Heartistry Stays","y":"Sep 2026","c":["product","web"],"img":"heartistry-main.jpg","pos":"center 60%","badge":"Contributor","d":"Booking website for a homestay brand in Bhopal and Jabalpur, connected to Qord. I fixed booking-flow bugs.","tags":["JavaScript","React","Qord API"],"list":["Fixed a crash in the invoice step","Filtered the availability property picker by selected city","Computed blocked calendar days in IST instead of the guest's local time","Allowed same-day turnover as a checkout date"],"links":[]},
- {"id":"concierge","t":"Concierge Engine Prototype","y":"Sep 2026","c":["ai","product"],"img":"concierge-cover.jpg","pos":"left center","d":"A general-purpose LLM guest concierge for WhatsApp: it understands the guest's goal, plans tools, retrieves evidence from property knowledge, and verifies every answer before replying.","tags":["TypeScript","LLMs","Semantic search","Supabase","Vitest"],"list":["Orchestrator that turns a message into goals (information, recommendation, action, problem, safety)","Deterministic confirmation and tool planning, with clarifying questions when details are missing","Evidence retriever using semantic search over property knowledge, policies and live data","Answer verification step that replies or escalates to the host","FAQ, local guide, amenities and payment-balance answers, plus demo and admin pages","Exported from a Qord branch as a prototype; not deployed to production"],"links":[["GitHub","https://github.com/parshvigoyal/concierge-engine-prototype"]]},
- {"id":"solariq","t":"SolarIQ Pro","y":"May – Jul 2026","c":["ai"],"img":"solariq-map.jpg","pos":"center","badge":"AICTE IDEA Lab","d":"AI rooftop solar platform: SAM segmentation, OpenCV obstacle removal, PVGIS irradiance, and a feasibility report with ROI.","tags":["Python","PyTorch","SAM","OpenCV","PVGIS","Streamlit"],"list":["Zero-shot rooftop segmentation with Segment Anything, no labelled data","Three-stage view: rooftop mask, obstacle mask, usable-area mask","Installation cost, annual savings and payback period","Downloadable report from an interactive Streamlit dashboard"],"links":[["GitHub","https://github.com/parshvigoyal/solarIQ-pro-by-parshvi"]],"jump":"#solar"},
+ {"id":"concierge","t":"Concierge Engine","y":"Dec 2026","c":["ai","product"],"img":"concierge-live.webp","pos":"left top","badge":"Live demo","d":"A multilingual AI guest concierge for homestays. It answers in English, Hindi (incl. Hinglish), Spanish, French and German using only verified property knowledge, checks the calendar and never books without a clear yes.","tags":["Python","scikit-learn","RAG","NLP","Streamlit"],"list":["Intent classifier (char + word TF-IDF, logistic regression) that splits a message into a task graph","Hybrid multilingual retrieval that hands off to the host instead of guessing","Availability, pricing and 24-hour holds with an idempotency key, so a repeated yes can't double-book","Guardrails for emergencies, card numbers and prompt injection; every number in a reply is verified","96% on a held-out test set, 27 automated tests, replies in milliseconds","A clean-room rebuild of my Sep 2026 prototype, with a fictional sample property"],"links":[["Live demo","https://concierge-engine.streamlit.app"],["GitHub","https://github.com/parshvigoyal/concierge-engine"]]},
+ {"id":"solariq","t":"SolarIQ Pro","y":"May – Dec 2026","c":["ai"],"img":"solariq-map.jpg","pos":"center","badge":"Live demo","d":"AI rooftop solar assessment: click a roof in a satellite image and get its usable area, a real panel layout, energy output and a 25-year financial case.","tags":["Python","MobileSAM","OpenCV","PVGIS","Streamlit"],"list":["Point-prompted roof segmentation with MobileSAM, roof area within 3% of the truth on test roofs","Obstacle, shade and edge-setback detection, then real-size 550 Wp panel packing","PVGIS energy simulation with payback, NPV, IRR, LCOE and CO₂ avoided","PDF report, cash-flow CSV and layout image; unit-tested pipeline","Started at AICTE IDEA Lab; v2 rebuilt and deployed on Streamlit"],"links":[["Live demo","https://solariq-pro.streamlit.app"],["GitHub","https://github.com/parshvigoyal/solarIQ-pro-by-parshvi"]],"jump":"#solar"},
  {"id":"pixelflow","t":"PixelFlow","y":"Dec 2025","c":["ai"],"img":"shot-n8n.jpg","d":"An n8n workflow that turns a text prompt into an image with Stable Diffusion XL on Cloudflare Workers AI.","tags":["n8n","Cloudflare Workers AI","SDXL","REST APIs"],"list":["Prompt set in an n8n node, sent through an HTTP Request node","Token auth and JSON payloads to Cloudflare Workers AI","Packaged as an importable n8n workflow (JSON)"],"links":[["GitHub","https://github.com/parshvigoyal/Image_Generation"]]},
  {"id":"solarv1","t":"Solar Industry AI Assistant","y":"May 2026","c":["ai"],"img":"solar-cv-edges.jpg","d":"The first version of SolarIQ: an OpenCV contour pipeline on satellite images, PVGIS data and LLM-written recommendations.","tags":["Python","OpenCV","PVGIS","Hugging Face","Streamlit"],"list":["Canny edges, dilation and morphology to find the largest rooftop polygon","Pixel-to-area conversion for usable rooftop area","Hugging Face LLM for installation and maintenance recommendations","Tested on LNCT campus buildings"],"links":[["GitHub","https://github.com/parshvigoyal/solar-industry-ai-assistant"]]},
  {"id":"web3d","t":"3D Creative Website","y":"May 2026","c":["web"],"img":"shot-web3d.jpg","pos":"center","d":"A dark landing page with an embedded Spline 3D scene and scroll animations.","tags":["HTML","CSS","Spline","AOS"],"list":["Interactive 3D object embedded with Spline","Scroll-triggered animations with AOS"],"links":[["GitHub","https://github.com/parshvigoyal/FrontEnd-3D-Creative-Website"]]},
