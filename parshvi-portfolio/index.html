@@ -126,12 +126,12 @@ nav.top .mark{font-family:var(--display);font-weight:800;background:var(--accent
 
 /* stats */
 .stats{padding:0;border-bottom:1px solid var(--line)}
-.stats .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .stat{padding:30px 18px;border-left:1px solid var(--line);display:grid;gap:4px}
 .stat:first-child{border-left:0;padding-left:0}
 .stat b{white-space:nowrap;font-family:var(--display);font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
 .stat span{color:var(--muted);font-size:.86rem;line-height:1.35}
-@media (max-width:900px){.stats .wrap{grid-template-columns:repeat(3,1fr)}.stat:nth-child(4){border-left:0;padding-left:0}.stat{border-top:1px solid var(--line)}}
+@media (max-width:900px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0;padding-left:0}.stat{border-top:1px solid var(--line)}}
 @media (max-width:520px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat{border-left:0;padding-left:0}}
 
 /* marquee */
@@ -362,7 +362,7 @@ dialog[open] .mbox{animation:pop .45s var(--ease) both}
 .starmap text{fill:#dfe2fb;font-family:var(--body);font-size:15px}
 .starmap text.gl{fill:var(--accent);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .starmap .grp:hover circle.halo{opacity:.4}
-@media (min-width:761px){.skills{display:none}}
+@media (min-width:761px){#skills .skills{display:none}}
 @media (max-width:760px){.starmap{display:none}}
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media (max-width:900px){.skills{grid-template-columns:repeat(2,1fr)}}
@@ -443,19 +443,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <div class="stats">
   <div class="wrap">
-    <div class="stat"><b data-count="150" data-suffix="+">150+</b><span>commits shipped to Qord</span></div>
-    <div class="stat"><b data-count="517">517</b><span>test cases written</span></div>
-    <div class="stat"><b data-count="37">37</b><span>regression tests pinning prod bugs</span></div>
     <div class="stat"><b data-count="14">14</b><span>public GitHub repos</span></div>
     <div class="stat"><b>Top 3%</b><span>of 200+ students, six semesters</span></div>
     <div class="stat"><b data-count="223" data-prefix="#">#223</b><span>of 7,000+ in GFG institution rank</span></div>
-  </div>
-</div>
-
-<div class="marquee" aria-label="Tools I use">
-  <div class="track">
-    <span>Python</span><span>TypeScript</span><span>Next.js</span><span>PyTorch</span><span>OpenCV</span><span>Segment Anything</span><span>Supabase</span><span>PostgreSQL</span><span>LLMs &amp; tool calling</span><span>n8n</span><span>Streamlit</span><span>Vitest</span><span>React</span><span>Tailwind CSS</span>
-    <span aria-hidden="true">Python</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">PyTorch</span><span aria-hidden="true">OpenCV</span><span aria-hidden="true">Segment Anything</span><span aria-hidden="true">Supabase</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">LLMs &amp; tool calling</span><span aria-hidden="true">n8n</span><span aria-hidden="true">Streamlit</span><span aria-hidden="true">Vitest</span><span aria-hidden="true">React</span><span aria-hidden="true">Tailwind CSS</span>
+    <div class="stat"><b>GSSoC '25</b><span>Tech Contributor, GirlScript Summer of Code</span></div>
   </div>
 </div>
 
@@ -614,44 +605,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="sec-head rv">
       <div class="eyebrow">Case study 02 · AICTE IDEA Lab · Mar – May 2026</div>
       <h2>SolarIQ reads a rooftop and prices the panels.</h2>
-      <p>Give it an aerial image and a location. It finds the roof, removes trees, shadows and structures, pulls irradiance from PVGIS, and returns energy output, cost, savings and payback. The first version used an OpenCV contour pipeline; SolarIQ Pro replaced it with zero-shot segmentation from Meta's Segment Anything (SAM), and v2 rebuilt the whole pipeline around point-prompted MobileSAM, a real panel layout and a 25-year cash flow. <a href="https://solariq-pro.streamlit.app" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Try it live ↗</a></p>
+      <p>Give it a satellite image and a location. It outlines the roof, removes obstacles and edges, lays out real panels, and prices the system with PVGIS energy data and a 25-year cash flow. <a href="https://solariq-pro.streamlit.app" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Try it live ↗</a></p>
     </div>
-    <div class="solar-grid">
-      <div class="rv">
-        <div class="viewer">
-          <div class="imgs">
-            <img src="img/solar-cv-in.jpg" alt="Aerial image of the CV Raman building rooftop at LNCT" data-s="0">
-            <img class="mask" src="img/solariq-mask0.jpg" alt="SAM rooftop mask" data-s="1" style="opacity:0">
-            <img class="mask" src="img/solariq-mask1.jpg" alt="Obstacle detection mask" data-s="2" style="opacity:0">
-            <img class="mask" src="img/solariq-mask2.jpg" alt="Final usable area mask" data-s="3" style="opacity:0">
-            <span class="lbl" id="sLbl">Input · CV Raman building, LNCT</span>
-          </div>
-          <div class="scrub" role="group" aria-label="Pipeline stage">
-            <button data-s="0" aria-pressed="true"><small>01</small>Input</button>
-            <button data-s="1" aria-pressed="false"><small>02</small>SAM mask</button>
-            <button data-s="2" aria-pressed="false"><small>03</small>Obstacles</button>
-            <button data-s="3" aria-pressed="false"><small>04</small>Usable area</button>
-          </div>
-        </div>
-        <p class="note">Real output from the first SolarIQ Pro release on the CV Raman building: Segment Anything finds the roof, OpenCV marks the obstacles, and what is left is 275.19 m² of usable rooftop.</p>
-      </div>
-      <div class="calc rv">
-        <h3>Try the payback maths</h3>
-        <div class="field"><label for="cArea">Usable roof area <output id="oArea">275 m²</output></label><input id="cArea" type="range" min="20" max="1000" step="1" value="275"></div>
-        <div class="field"><label for="cYield">Yearly yield per kWp (from PVGIS) <output id="oYield">1,500 kWh</output></label><input id="cYield" type="range" min="1000" max="1900" step="10" value="1500"></div>
-        <div class="field"><label for="cTariff">Electricity tariff <output id="oTariff">₹8.0 / kWh</output></label><input id="cTariff" type="range" min="4" max="14" step="0.5" value="8"></div>
-        <div class="field"><label for="cCost">System cost <output id="oCost">₹50 / W</output></label><input id="cCost" type="range" min="30" max="80" step="1" value="50"></div>
-        <div class="out" aria-live="polite">
-          <div><span>System size</span><b id="rKwp">27.5 kWp</b></div>
-          <div><span>Energy per year</span><b id="rKwh">41,250 kWh</b></div>
-          <div><span>Installation cost</span><b id="rCost">₹13.8 L</b></div>
-          <div><span>Savings per year</span><b id="rSave">₹3.30 L</b></div>
-          <div class="big"><span>Payback period</span><b id="rPay">4.2 years</b></div>
-        </div>
-        <p class="note" style="margin:0">Same formulas as the app: 10 m² per kWp. Defaults are example values; move the sliders.</p>
-      </div>
-    </div>
-    <div class="dash rv">
+    <div class="dash rv" style="margin-top:8px">
       <figure class="frame">
         <div class="bar3"><i></i><i></i><i></i><span>solariq-pro.streamlit.app</span></div>
         <img src="img/solariq-app-v2.webp" alt="SolarIQ Pro v2 live dashboard: CV Raman roof selected, results cards and roof analysis panels" width="560" height="706">
@@ -667,6 +623,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
         <div class="bigstat"><b>350 m²</b><span>usable roof on the CV Raman building: 61 panels, 33.5 kWp</span></div>
         <div class="links"><a href="https://solariq-pro.streamlit.app" target="_blank" rel="noopener">Open the live app ↗</a><a href="https://github.com/parshvigoyal/solarIQ-pro-by-parshvi" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+    </div>
+    <div class="solar-grid" style="margin-top:72px;align-items:center">
+      <div class="rv" style="display:grid;gap:14px">
+        <div class="eyebrow">Quick estimate</div>
+        <h3 style="font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.02em">What would your roof save?</h3>
+        <p style="margin:0;color:#cfd3ef">About 10 m² of usable roof holds 1 kWp. Energy is that capacity times the PVGIS yield for the location, and savings are energy times your tariff. The live app goes further and counts the real panels that fit.</p>
+      </div>
+      <div class="calc rv">
+        <h3>Try the payback maths</h3>
+        <div class="field"><label for="cArea">Usable roof area <output id="oArea">275 m²</output></label><input id="cArea" type="range" min="20" max="1000" step="1" value="275"></div>
+        <div class="field"><label for="cYield">Yearly yield per kWp (from PVGIS) <output id="oYield">1,500 kWh</output></label><input id="cYield" type="range" min="1000" max="1900" step="10" value="1500"></div>
+        <div class="field"><label for="cTariff">Electricity tariff <output id="oTariff">₹8.0 / kWh</output></label><input id="cTariff" type="range" min="4" max="14" step="0.5" value="8"></div>
+        <div class="field"><label for="cCost">System cost <output id="oCost">₹50 / W</output></label><input id="cCost" type="range" min="30" max="80" step="1" value="50"></div>
+        <div class="out" aria-live="polite">
+          <div><span>System size</span><b id="rKwp">27.5 kWp</b></div>
+          <div><span>Energy per year</span><b id="rKwh">41,250 kWh</b></div>
+          <div><span>Installation cost</span><b id="rCost">₹13.8 L</b></div>
+          <div><span>Savings per year</span><b id="rSave">₹3.30 L</b></div>
+          <div class="big"><span>Payback period</span><b id="rPay">4.2 years</b></div>
+        </div>
+        <p class="note" style="margin:0">Example values. Move the sliders.</p>
       </div>
     </div>
 </div>
@@ -742,11 +720,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="sk rv"><h3>Web</h3><div><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>HTML</span><span>CSS</span><span>REST APIs</span></div></div>
       <div class="sk rv"><h3>Data</h3><div><span>PostgreSQL</span><span>Supabase</span><span>MySQL</span></div></div>
       <div class="sk rv"><h3>Tools &amp; testing</h3><div><span>Git</span><span>GitHub</span><span>Vercel</span><span>Vitest</span><span>Playwright</span></div></div>
-    </div>
-    <div class="ach">
-      <div class="rv"><b>Top 3%</b><span>academically among 200+ students for six consecutive semesters</span></div>
-      <div class="rv"><b>#223</b><span>of 7,000+ participants in GFG institution rank</span></div>
-      <div class="rv"><b>GSSoC '25</b><span>selected as a Tech Contributor in GirlScript Summer of Code</span></div>
     </div>
   </div>
 </section>
@@ -914,14 +887,16 @@ $$('.calc input').forEach(i=>i.addEventListener('input',calc));calc();
 /* projects */
 const P=[
  {"id":"qord","t":"Qord","y":"Jun 2026 – now","c":["product","ai"],"img":"qord-site.jpg","pos":"left top","badge":"Featured","d":"Property Management System as a PWA for homestay hosts. Guest portal, booking model, money journey and an LLM concierge on WhatsApp.","tags":["Next.js","TypeScript","Supabase","LLMs","Vitest"],"list":["Stage-aware guest portal with payments, ID upload and access codes","Booking model for inquiries, holds and confirmed stays, auto-blocking OTA calendars","Money journey on one ledger, Easebuzz, UPI, cash and GST proforma PDFs","LLM concierge with tool calling and Allow / Deny / Needs-confirmation guardrails","517 test cases, including 37 regression tests pinning production bugs"],"links":[["qord.in","https://qord.in"]],"jump":"#qord"},
- {"id":"acreations","t":"Acreations Farmstays","y":"Nov 2026","c":["product","web"],"img":"acreations-main.jpg","pos":"center","badge":"Contributor","d":"Next.js website for a farmstay brand, connected to Qord. I routed every enquiry into the host's Qord Leads calendar.","tags":["Next.js","TypeScript","Tailwind"],"list":["Sent every website enquiry to Qord so it lands on the host's Leads calendar"],"links":[]},
- {"id":"heartistry","t":"Heartistry Stays","y":"Sep 2026","c":["product","web"],"img":"heartistry-main.jpg","pos":"center 60%","badge":"Contributor","d":"Booking website for a homestay brand in Bhopal and Jabalpur, connected to Qord. I fixed booking-flow bugs.","tags":["JavaScript","React","Qord API"],"list":["Fixed a crash in the invoice step","Filtered the availability property picker by selected city","Computed blocked calendar days in IST instead of the guest's local time","Allowed same-day turnover as a checkout date"],"links":[]},
  {"id":"concierge","t":"Concierge Engine","y":"Dec 2026","c":["ai","product"],"img":"concierge-live.webp","pos":"left top","badge":"Live demo","d":"A multilingual AI guest concierge for homestays. It answers in English, Hindi (incl. Hinglish), Spanish, French and German using only verified property knowledge, checks the calendar and never books without a clear yes.","tags":["Python","scikit-learn","RAG","NLP","Streamlit"],"list":["Intent classifier (char + word TF-IDF, logistic regression) that splits a message into a task graph","Hybrid multilingual retrieval that hands off to the host instead of guessing","Availability, pricing and 24-hour holds with an idempotency key, so a repeated yes can't double-book","Guardrails for emergencies, card numbers and prompt injection; every number in a reply is verified","96% on a held-out test set, 27 automated tests, replies in milliseconds","A clean-room rebuild of my Sep 2026 prototype, with a fictional sample property"],"links":[["Live demo","https://concierge-engine.streamlit.app"],["Always-on demo","https://parshvigoyal.github.io/concierge-engine-prototype/"],["GitHub","https://github.com/parshvigoyal/concierge-engine"]]},
  {"id":"solariq","t":"SolarIQ Pro","y":"May – Dec 2026","c":["ai"],"img":"solariq-map.jpg","pos":"center","badge":"Live demo","d":"AI rooftop solar assessment: click a roof in a satellite image and get its usable area, a real panel layout, energy output and a 25-year financial case.","tags":["Python","MobileSAM","OpenCV","PVGIS","Streamlit"],"list":["Point-prompted roof segmentation with MobileSAM, roof area within 3% of the truth on test roofs","Obstacle, shade and edge-setback detection, then real-size 550 Wp panel packing","PVGIS energy simulation with payback, NPV, IRR, LCOE and CO₂ avoided","PDF report, cash-flow CSV and layout image; unit-tested pipeline","Started at AICTE IDEA Lab; v2 rebuilt and deployed on Streamlit"],"links":[["Live demo","https://solariq-pro.streamlit.app"],["GitHub","https://github.com/parshvigoyal/solarIQ-pro-by-parshvi"]],"jump":"#solar"},
+ {"id":"concierge-web","t":"Concierge, browser edition","y":"Dec 2026","c":["ai","web"],"img":"shot-concierge-proto.webp","pos":"left top","badge":"Live demo","d":"The concierge rebuilt to run entirely in the browser on GitHub Pages: no server, no API keys. A side panel shows how every answer was found and checked.","tags":["JavaScript","BM25","PWA","Node tests"],"list":["Splits one message into several requests and asks for anything missing","BM25 search over 81 knowledge notes, with typo and Hinglish handling","Verifier checks every time, price and distance against the data","Works offline and installs as an app; 17 end-to-end tests in CI"],"links":[["Live demo","https://parshvigoyal.github.io/concierge-engine-prototype/"],["GitHub","https://github.com/parshvigoyal/concierge-engine-prototype"]]},
+ {"id":"acreations","t":"Acreations Farmstays","y":"Nov 2026","c":["product","web"],"img":"acreations-main.jpg","pos":"center","badge":"Contributor","d":"Next.js website for a farmstay brand, connected to Qord. I routed every enquiry into the host's Qord Leads calendar.","tags":["Next.js","TypeScript","Tailwind"],"list":["Sent every website enquiry to Qord so it lands on the host's Leads calendar"],"links":[]},
+ {"id":"heartistry","t":"Heartistry Stays","y":"Sep 2026","c":["product","web"],"img":"heartistry-main.jpg","pos":"center 60%","badge":"Contributor","d":"Booking website for a homestay brand in Bhopal and Jabalpur, connected to Qord. I fixed booking-flow bugs.","tags":["JavaScript","React","Qord API"],"list":["Fixed a crash in the invoice step","Filtered the availability property picker by selected city","Computed blocked calendar days in IST instead of the guest's local time","Allowed same-day turnover as a checkout date"],"links":[]},
  {"id":"pixelflow","t":"PixelFlow","y":"Dec 2025","c":["ai"],"img":"shot-n8n.jpg","d":"An n8n workflow that turns a text prompt into an image with Stable Diffusion XL on Cloudflare Workers AI.","tags":["n8n","Cloudflare Workers AI","SDXL","REST APIs"],"list":["Prompt set in an n8n node, sent through an HTTP Request node","Token auth and JSON payloads to Cloudflare Workers AI","Packaged as an importable n8n workflow (JSON)"],"links":[["GitHub","https://github.com/parshvigoyal/Image_Generation"]]},
- {"id":"solarv1","t":"Solar Industry AI Assistant","y":"May 2026","c":["ai"],"img":"solar-cv-edges.jpg","d":"The first version of SolarIQ: an OpenCV contour pipeline on satellite images, PVGIS data and LLM-written recommendations.","tags":["Python","OpenCV","PVGIS","Hugging Face","Streamlit"],"list":["Canny edges, dilation and morphology to find the largest rooftop polygon","Pixel-to-area conversion for usable rooftop area","Hugging Face LLM for installation and maintenance recommendations","Tested on LNCT campus buildings"],"links":[["GitHub","https://github.com/parshvigoyal/solar-industry-ai-assistant"]]},
+ {"id":"solarv1","t":"Solar Industry AI Assistant","y":"May – Dec 2026","c":["ai"],"img":"shot-solar-assistant.webp","pos":"center top","d":"The first version of SolarIQ, rebuilt with classical OpenCV: it finds the roof, tells real obstacles from stains, and lays out real panels.","tags":["Python","OpenCV","PVGIS","Streamlit"],"list":["Roof found by k-means colour clustering in Lab, no deep-learning model","Skylights, tanks and shadows flagged by contrast and edge sharpness; stains stay usable","Edge walkway, obstacle clearance and roof-aligned panel packing","PVGIS yield and one capacity-based model for energy, cost and payback"],"links":[["Live app","https://parshvigoyal-solar-ai.streamlit.app/"],["GitHub","https://github.com/parshvigoyal/solar-industry-ai-assistant"]]},
+ {"id":"myntra","t":"Myntra Clone","y":"May – Dec 2026","c":["web"],"img":"shot-myntra.webp","badge":"First repo","pos":"left top","d":"A Myntra-inspired store in plain JavaScript: live search, filters, sorting, bag, wishlist and coupons, all saved in the browser.","tags":["HTML","CSS","JavaScript","localStorage"],"list":["Live search across brand, product, category and tags","Category, price and discount filters with sorting","Bag and wishlist with quantities, coupons and a demo checkout","Responsive and keyboard-friendly"],"links":[["Live demo","https://parshvigoyal.github.io/myntra-clone-by-parshvi/"],["GitHub","https://github.com/parshvigoyal/myntra-clone-by-parshvi"]]},
  {"id":"web3d","t":"3D Creative Website","y":"May 2026","c":["web"],"img":"shot-web3d.jpg","pos":"center","d":"A dark landing page with an embedded Spline 3D scene and scroll animations.","tags":["HTML","CSS","Spline","AOS"],"list":["Interactive 3D object embedded with Spline","Scroll-triggered animations with AOS"],"links":[["GitHub","https://github.com/parshvigoyal/FrontEnd-3D-Creative-Website"]]},
- {"id":"myntra","t":"Myntra Clone","y":"May 2026","c":["web"],"img":"shot-myntra.jpg","badge":"First repo","pos":"left top","d":"A Myntra-inspired e-commerce frontend with product listings, bag and search.","tags":["HTML","CSS","JavaScript"],"list":["Responsive homepage and product grid","Bag page driven by JavaScript data","Search and category navigation"],"links":[["GitHub","https://github.com/parshvigoyal/myntra-clone-by-parshvi"]]}
+ {"id":"miniapps","t":"Mini apps","y":"May – Dec 2026","c":["web"],"img":"shot-mini-apps.webp","pos":"center top","d":"Three small JavaScript apps, rebuilt to work properly: a calculator, a to-do list and a Bat Ball Stump game.","tags":["HTML","CSS","JavaScript","localStorage"],"list":["Calculator: own parser instead of eval, order of operations, keyboard support and history","To-Do: due dates, filters, edit and undo, saved in the browser","Bat Ball Stump: scoreboard, win streaks and keyboard play"],"links":[["Calculator","https://parshvigoyal.github.io/Calculator/"],["To-Do","https://parshvigoyal.github.io/to-do-app-parshvi/"],["Bat Ball Stump","https://parshvigoyal.github.io/cricket-small-game/"]]}
 ];
 const grid=$('#grid');
 grid.innerHTML=P.map(p=>`<button class="pj" data-id="${p.id}" data-c="${p.c.join(' ')}" aria-haspopup="dialog">
